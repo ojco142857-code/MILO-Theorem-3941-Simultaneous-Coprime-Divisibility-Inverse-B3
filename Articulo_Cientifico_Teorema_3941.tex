@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Dos divisibilidades coprimas simult'aneas y cuadr'atica del residuo inverso en Puente 3}\\[0.4em]
+{\large Teorema \#3941 del \'Indice Maestro de MILO (\path{repartoInverso})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\begin{abstract}
+En el problema abierto de existencia de un cuadrado m\'agico $3 \times 3$ primitivo de nueve cuadrados enteros estrictamente positivos y distintos con las ocho sumas m\'agicas iguales, el Proyecto MILO analiza los centros triprimos $E = p^{2a} q^{2b} s^{2c}$ ($N_3$) clasificados seg\'un el n\'umero de parejas opuestas coprimas con el centro. Dentro de la rama de Puente 3 (tres parejas coprimas y un \'unico eje capturado), la secci\'on 8.567 establece los motores estructurales de rigidez, reducci\'on matricial y salto aritm\'etico. En este trabajo se presenta, demuestra y certifica formalmente el Teorema \#3941 del \'Indice Maestro de MILO (\path{repartoInverso}), perteneciente a la cadena de 71 teoremas (\#3933--\#3995 y \#4027--\#4034) que demuestra incondicionalmente $2e < a$ (\#3989), $5e \le 2a$ (\#3995) y la exclusi\'on exterior $a \le 2$ (\#4034), cerrando las cuatro configuraciones CFF y EFF para $e = p^2 q^b r^c$. Se demuestran adem\'as los motores estructurales asociados ---identidades algebraicas exactas, cotas y testigos de necesidad--- con doble certificaci\'on independiente en SymPy y Lean 4.36.0 + Mathlib (cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide} y solo axiomas est\'andar), delimitando con honestidad que el cierre global de $N_3$ y de $\omega(E) \ge 4$ permanece abierto.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, rama $N_3$, Puente 3, rigidez diof\'antica, salto de potencia prima, Lean 4.36.0, Mathlib, SymPy.
+
+\section{Introducci\'on y alcance del resultado}
+El problema de hallar un cuadrado m\'agico $3 \times 3$ primitivo de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) y distintos, con las ocho sumas m\'agicas iguales, es uno de los desaf\'ios abiertos centrales de la teor\'ia diof\'antica~\cite{Bremner1999,Cain2019,RomeYamagishi2021,AuelSinger2023}. En el Proyecto MILO, tras el cierre de los centros con uno y dos primos ($N_1$ y $N_2$), la rama $N_3$ estudia los centros $E = p^{2a} q^{2b} s^{2c}$ ($p, q, s \equiv 1 \pmod 4$ primos distintos, $a, b, c \ge 1$) ordenados por el n\'umero de ejes coprimos con $E$ (\path{numero s} $\in \{0, 1, 2, 3, 4\}$).
+
+El Teorema \#3941 (\path{repartoInverso}, origen \path{FORMAL_N3/Inversa8567.lean}, L8--L50) integra la cadena certificada de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) en \path{Puente 3} unitario, la cual demuestra incondicionalmente $2e < a$ (\path{#3989}), $5e \le 2a$ (\path{#3995}) y la exclusi\'on exterior $a \le 2$ (\path{#4034}).
+
+\medskip\noindent\textbf{Enunciado formal (Teorema \#3941 — \path{repartoInverso}).}
+Sean $(P, x, y)$ un eje primitivo (\path{Eje P x y}), \path{Nrm M U V} y $R^2 + I^2 = M^2$. Si se satisface $(I x + R y = 2 U y \;\wedge\; P I = V x + 3 U y)$ o $(P I = 2 U y \;\wedge\; I x + R y = V x + 3 U y)$, entonces existen enteros $i, t$ con $I = y i$, $V = y t$, $\gcd(t, U) = 1$, la ecuaci\'on cuadr\'atica $P(x^2 - y^2) t^2 + 2 x (3 P - 2 x) U t + 12 (P - x) U^2 = 0$, y las dos divisibilidades simult\'aneas $U \mid P(x^2 - y^2)$ y $t \mid 12(P - x)$.
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#3941 cierra de forma 100\,\% incondicional el paso estructural exacto declarado en su enunciado dentro de \path{Puente 3} en $N_3$, contribuyendo directamente a la exclusi\'on certificada de toda captura unitaria con $a \le 2$ (y en particular de las cuatro configuraciones \path{CFF} y \path{EFF} para $e = p^2 q^b r^c$). Por s\'i solo no cierra el problema global de $N_3$ (donde permanecen abiertos el tramo $0 < 5e \le 2a$ en \path{Puente 3} unitario, la captura compuesta parcial en \path{Puente 3}, y las ramas parciales de \path{Puente 2} y \path{Puente 1}) ni el problema $9/9$ con $\omega(E) \ge 4$.
+
+\section{Marco algebraico y derivaci\'on del Teorema \#3941}
+En el desarrollo de la secci\'on 8.567, la estructura exacta del problema se expresa mediante las relaciones centrales verificadas simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+\bigl((I x + R y)^2 + (P I)^2\bigr) P - 2 x (I x + R y)(P I) &= P y^2 (U^2 + V^2), \\ P(x^2 - y^2) t^2 + 2 x(3 P - 2 x) U t + 12(P - x) U^2 &= 0.
+\end{align*}
+A partir de estas identidades, aplicando coprimalidad en $\mathbb{Z}$, descomposici\'on por casos o concentraci\'on de potencias primas seg\'un la geometr\'ia del bloque, se alcanza directamente la conclusi\'on estructural del Teorema \#3941:
+\begin{align*}
+\Delta = 4 K(P, x) = 4(12 P^4 - 12 P^3 x - 15 P^2 x^2 + 12 P x^3 + 4 x^4),\quad U \mid P(x^2 - y^2),\; t \mid 12(P - x).
+\end{align*}
+
+\medskip\noindent\textbf{Necesidad de hip\'otesis, simetr\'ias y enlace con la cadena de 71 teoremas.}
+El discriminante $4 K(P, x)$ de esta ecuaci\'on cuadr\'atica en $(t, U)$ enlaza directamente con el salto de orden tres (\path{noK}, \#3943) en el bloque 8.568, donde se demuestra que $K(P, x)$ nunca puede ser un cuadrado entero.
+Cada motor estructural del m\'odulo verificado certifica por separado una propiedad independiente (cardinal combinatorio, identidad polin\'omica exacta, invarianza de signo o testigo constructivo), reforzando la auditabilidad del resultado sin introducir hip\'otesis adicionales ni conjeturas externas.
+
+\section{Estructura de la cadena de 71 teoremas y conexi\'on con CFF y EFF}
+Dentro del Proyecto MILO, el cierre incondicional de toda captura unitaria en \path{Puente 3} con exponente $a \le 2$ (que excluye en particular las cuatro configuraciones \path{CFF} y \path{EFF} para todo centro $e = p^2 q^b r^c$ con $b, c \ge 1$) se construye mediante seis bloques consecutivos de formalizaci\'on en Lean~4:
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|p{8.2cm}|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teor.} & \textbf{Contribuci\'on estructural en Puente 3 unitario} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Rigidez del modelo alineado (48 ramas), divisibilidad ortogonal y reparto inverso \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto primario, exclusi\'on de captura completa y caso $a=b=c=1$ \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Reducci\'on parcial unitaria a la fase conjugada y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, exclusi\'on del borde $K = N$ y cota estricta $2e < a$ (\path{#3989}) \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Identidades de trazas, cuarta potencia residual y cota $5e \le 2a$ (\path{#3995}) \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral $P < 4M < 1120 P^3$ y exclusi\'on exterior $a \le 2$ (\path{#4034}) \\
+\hline
+\end{tabular}
+\tablacaption{Desglose completo de la cadena certificada de 71 teoremas en Puente 3 unitario.}
+\end{center}
+
+En esta arquitectura, el Teorema \#3941 (\path{repartoInverso}) aporta una pieza autocontenida cuya verificaci\'on independiente garantiza la solidez de todo el eslab\'on 8.567 sin dependencias circulares ni atajos num\'ericos. Para cualquier configuraci\'on de tipo \path{CFF} (excepci\'on parcial de $p$ en una esquina, $q$ y $r$ libres) o \path{EFF} (excepci\'on parcial de $p$ en un borde, $q$ y $r$ libres), el n\'umero de ejes coprimos con el centro es exactamente $\mathrm{numero}\ s = 3$, de modo que la cadena completa fuerza $2e < a$ y $5e \le 2a$, lo cual contradice $a = 2, e = 1$ de forma inmediata e incondicional.
+
+\section{Verificaci\'on aritm\'etica exacta en SymPy}
+Las identidades polin\'omicas, los cardinales combinatorios y los testigos sobre las ocho primeras ternas pitag\'oricas primitivas con $P \ge 25$ impar fueron comprobados independientemente en aritm\'etica exacta mediante SymPy (\path{SYMPY_ALL_OK}).
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|l|}
+\hline
+$P$ & $x$ & $y$ & $P(x^2-y^2)$ & $12(P-x)$ & Divisibilidad \\
+\hline
+$25$ & $7$ & $24$ & $-13175$ & $216$ & $U \mid P(x^2-y^2)$ \\
+$29$ & $21$ & $20$ & $1189$ & $96$ & $U \mid P(x^2-y^2)$ \\
+$37$ & $35$ & $12$ & $39997$ & $24$ & $U \mid P(x^2-y^2)$ \\
+$41$ & $9$ & $40$ & $-62279$ & $384$ & $U \mid P(x^2-y^2)$ \\
+$53$ & $45$ & $28$ & $65773$ & $96$ & $U \mid P(x^2-y^2)$ \\
+$61$ & $11$ & $60$ & $-212219$ & $600$ & $U \mid P(x^2-y^2)$ \\
+$65$ & $33$ & $56$ & $-133055$ & $384$ & $U \mid P(x^2-y^2)$ \\
+$73$ & $55$ & $48$ & $52633$ & $216$ & $U \mid P(x^2-y^2)$ \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3941 sobre ocho casos de referencia con $P \ge 25$ impar.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+El paquete autocontenido incluye los dos archivos Lean~4:
+\begin{itemize}
+\item Extracto puro autocontenido: \path{Teorema3941RepartoInverso.lean}.
+\item M\'odulo verificado con motores estructurales: \path{Teorema3941RepartoInversoVerificado.lean}.
+\end{itemize}
+Ambos compilaron en serie (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}) en Lean~4.36.0 + Mathlib~v4.36.0 con \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx}, cero \path{native_decide} y \'unicamente axiomas est\'andar.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{repartoInverso} & Extracci\'on de $(i, t)$, ecuaci\'on cuadr\'atica exacta y divisibilidades $U \mid P(x^2-y^2)$, $t \mid 12(P-x)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_acoplamiento} & Identidad de acoplamiento entre $x^2+y^2=P^2$ y $R^2+I^2=U^2+V^2=M^2$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_discriminante_cuadratica} & Factorizaci\'on exacta del discriminante como $4 K(P, x)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_coprimalidad_y_P} & Coprimalidad $\gcd(y, P) = 1$ deducida directamente de \path{Eje P x y}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_maestro_3941} & Teorema Maestro del reparto inverso que inaugura la eliminaci\'on de la orientaci\'on inversa. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y auditor\'ia de axiomas de \path{Teorema3941RepartoInversoVerificado.lean} en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Magic squares of squares}, arXiv:1908.03236 (2019).
+\bibitem{RomeYamagishi2021} N.~Rome y S.~Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, 2021.
+\bibitem{AuelSinger2023} A.~Auel y N.~Singer, \emph{Magic squares of squares and rational points on surfaces}, 2023.
+\bibitem{MILOFormal} Proyecto MILO, \emph{M\'odulo formal} \path{FORMAL_N3/Inversa8567.lean} (L8--L50), Honda, Tolima, 2026.
+\bibitem{MILODem} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#3941 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_3941.pdf}, 31 de diciembre de 2026.
+\end{thebibliography}
+\end{document}

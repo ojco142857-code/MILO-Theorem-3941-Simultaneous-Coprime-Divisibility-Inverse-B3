@@ -1,0 +1,17 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — 226_Teorema_3941_RepartoInverso_Inversa8567
+Fecha local: 2026-12-31 (Honda, Tolima, Colombia)
+LEAN_NUM_THREADS=1 | lean -j 1
+Teorema3941RepartoInverso.lean EXIT_CODE=0
+Teorema3941RepartoInversoVerificado.lean EXIT_CODE=0
+sorry: 0 | sorryAx: 0 | native_decide: 0
+
+=== Salida de #print axioms (Teorema3941RepartoInversoVerificado.lean) ===
+'Teorema3941RepartoInversoVerificado.repartoInverso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3941RepartoInversoVerificado.motor1_identidad_acoplamiento' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema3941RepartoInversoVerificado.motor2_discriminante_cuadratica' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema3941RepartoInversoVerificado.motor3_coprimalidad_y_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Teorema3941RepartoInversoVerificado.teorema_maestro_3941' depends on axioms: [propext, Classical.choice, Quot.sound]

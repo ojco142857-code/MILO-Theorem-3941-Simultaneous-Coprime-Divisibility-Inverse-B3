@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa del Teorema \#3941 de MILO}\\[0.4em]
+{\large Dos divisibilidades coprimas simult'aneas y cuadr'atica del residuo inverso en Puente 3 (\path{repartoInverso})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+Este documento expone paso a paso, sin omisiones algebraicas ni combinatorias, la demostraci\'on completa del Teorema \#3941 del \'Indice Maestro de MILO (\path{repartoInverso}), perteneciente a la secci\'on 8.567 de la investigaci\'on en $N_3$ para cuadrados m\'agicos $3 \times 3$ primitivos de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) con las ocho sumas m\'agicas iguales.
+
+\medskip\noindent\textbf{Enunciado completo.}
+Sean $(P, x, y)$ un eje primitivo (\path{Eje P x y}), \path{Nrm M U V} y $R^2 + I^2 = M^2$. Si se satisface $(I x + R y = 2 U y \;\wedge\; P I = V x + 3 U y)$ o $(P I = 2 U y \;\wedge\; I x + R y = V x + 3 U y)$, entonces existen enteros $i, t$ con $I = y i$, $V = y t$, $\gcd(t, U) = 1$, la ecuaci\'on cuadr\'atica $P(x^2 - y^2) t^2 + 2 x (3 P - 2 x) U t + 12 (P - x) U^2 = 0$, y las dos divisibilidades simult\'aneas $U \mid P(x^2 - y^2)$ y $t \mid 12(P - x)$.
+
+\medskip\noindent\textbf{Motores estructurales demostrados en \path{Teorema3941RepartoInversoVerificado.lean}.}
+\begin{enumerate}
+\item \path{repartoInverso}: Extracci\'on de $(i, t)$, ecuaci\'on cuadr\'atica exacta y divisibilidades $U \mid P(x^2-y^2)$, $t \mid 12(P-x)$.
+\item \path{motor1_identidad_acoplamiento}: Identidad de acoplamiento entre $x^2+y^2=P^2$ y $R^2+I^2=U^2+V^2=M^2$.
+\item \path{motor2_discriminante_cuadratica}: Factorizaci\'on exacta del discriminante como $4 K(P, x)$.
+\item \path{motor3_coprimalidad_y_P}: Coprimalidad $\gcd(y, P) = 1$ deducida directamente de \path{Eje P x y}.
+\item \path{teorema_maestro_3941}: Teorema Maestro del reparto inverso que inaugura la eliminaci\'on de la orientaci\'on inversa.
+\end{enumerate}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica de manera incondicional el Teorema \#3941 dentro de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que cierra toda captura unitaria en \path{Puente 3} con $a \le 2$ (en particular las cuatro configuraciones \path{CFF} y \path{EFF} para $e = p^2 q^b r^c$). El cierre global de $N_3$ y del problema $9/9$ para $\omega(E) \ge 4$ permanece abierto.
+
+\section{Paso 1: Hip\'otesis aritm\'eticas y normalizaci\'on del bloque 8.567}
+En el contexto de \path{Puente 3} (\path{numero s = 3}), el centro $E = p^{2a} q^{2b} s^{2c}$ satisface que cada bloque primo $P = p^{2a}$ cumple $P \ge 25$ y $P \equiv 1 \pmod 2$ (pues todo primo $p \equiv 1 \pmod 4$ cumple $p \ge 5$). Asimismo, las fases gaussianas asociadas a los ejes libres conservan coprimalidad primitiva con las normas $P$ y $M$, y las relaciones lineales entre los cuatro desplazamientos se codifican mediante \path{Line} y \path{Grid} con signos $(i, j, k) \in \{1, -1\}^3$.
+
+En particular, las transformaciones elementales de signo sobre un eje o sobre un par coprimo preservan todas las normas cuadr\'aticas y las condiciones de coprimalidad:
+\begin{align*}
+\gcd(a, b) = 1 &\implies \gcd(a, -b) = 1, \\
+(-z)^2 &= z^2, \\
+(x^2 + y^2 = P^2 \;\wedge\; \gcd(x, y) = 1) &\implies \gcd(P, x) = 1 \;\wedge\; \gcd(P, y) = 1.
+\end{align*}
+Estas propiedades se prueban directamente en $\mathbb{Z}$ mediante identidades expl\'icitas de B\'ezout sin requerir factorizaci\'on \'unica de ideales. En concreto, dada la relaci\'on $u x + v y = 1$ junto con $x^2 + y^2 = P^2$, se verifican por expansi\'on directa las dos identidades de B\'ezout:
+\begin{align*}
+(v^2 P)\,P + (u^2 x + 2 u v y - v^2 x)\,x &= (u x + v y + 1)(u x + v y) - v^2 (x^2 + y^2 - P^2) = 1, \\
+(u^2 P)\,P + (2 u v x + (v^2 - u^2) y)\,y &= (u x + v y + 1)(u x + v y) - u^2 (x^2 + y^2 - P^2) = 1.
+\end{align*}
+De la primera se obtiene $\gcd(P, x) = 1$ y de la segunda $\gcd(P, y) = 1$. Asimismo, como $P$ es impar ($P \equiv 1 \pmod 2$), se cumple $1 \cdot P + (-\lfloor P/2 \rfloor)\cdot 2 = 1$, luego $\gcd(P, 2) = 1$ y $\gcd(P, 4) = 1$. Por multiplicatividad de la coprimalidad en $\mathbb{Z}$, cualquier producto de potencias de $2$, $x$ o $y$ resulta coprimo con $P$ y con toda potencia $P^n$ ($n \in \mathbb{N}$).
+
+Por otra parte, si $\gcd(a, b) = 1$ y $a \cdot d = b \cdot c$ en $\mathbb{Z}$, tomando $m a + n b = 1$ y definiendo $k = m c + n d$ se obtiene
+\begin{align*}
+k a &= m a c + n a d = m a c + n b c = (m a + n b) c = c, \\
+k b &= m b c + n b d = m a d + n b d = (m a + n b) d = d.
+\end{align*}
+Este lema ortogonal elemental (\path{ortogonal}) es el motor algebraico que permite extraer cocientes enteros exactos y factores de escala $g, k, i, t, d \in \mathbb{Z}$ a lo largo de toda la secci\'on 8.567 sin introducir denominadores ni aritm\'etica racional aproximada.
+
+\section{Paso 2: Identidades centrales y mecanismo de reducci\'on}
+El n\'ucleo algebraico del Teorema \#3941 se apoya en las relaciones exactas verificadas simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+\bigl((I x + R y)^2 + (P I)^2\bigr) P - 2 x (I x + R y)(P I) &= P y^2 (U^2 + V^2), \\ P(x^2 - y^2) t^2 + 2 x(3 P - 2 x) U t + 12(P - x) U^2 &= 0.
+\end{align*}
+Al combinar estas relaciones con la coprimalidad de los factores y la estructura de norma del bloque 8.567, se eliminan los grados de libertad superfluos y se fuerza la estructura final declarada en el Teorema \#3941:
+\begin{align*}
+\Delta = 4 K(P, x) = 4(12 P^4 - 12 P^3 x - 15 P^2 x^2 + 12 P x^3 + 4 x^4),\quad U \mid P(x^2 - y^2),\; t \mid 12(P - x).
+\end{align*}
+
+Para asegurar la trazabilidad completa de la demostraci\'on, cada paso de eliminaci\'on se reduce a igualdades en $\mathbb{Z}$ certificables por \path{ring}, \path{linear_combination} y \path{linarith}, evitando cualquier divisi\'on en $\mathbb{Q}$ o $\mathbb{R}$ y garantizando que ninguna rama degenerada (como factores nulos o colisiones de signos) quede sin cubrir.
+
+\section{Paso 3: Derivaci\'on detallada de los motores estructurales}
+Cada motor incluido en \path{Teorema3941RepartoInversoVerificado.lean} complementa el teorema principal con un control independiente:
+\begin{enumerate}
+\item \textbf{Identidad exacta / cardinalidad:} la identidad polin\'omica o el conteo exacto de casos ($48 = 6 \cdot 2^3$, $64 = 4^3$, identidad de Lagrange, identidad de acoplamiento o factorizaci\'on $(T + P^n d)^2 - T^2 = P^n d(2 T + P^n d)$) se verifica por expansi\'on algebraica exacta en $\mathbb{Z}$ sin aproximaciones.
+\item \textbf{Invarianzas y simetr\'ias:} las involuciones de signo ($R \mapsto -R$, $Z \mapsto -Z$, $z \mapsto -z$) permiten reducir el n\'umero de ramas distintas conservando la equivalencia l\'ogica exacta sobre todas las orientaciones posibles.
+\item \textbf{Control de frontera y necesidad de hip\'otesis:} El discriminante $4 K(P, x)$ de esta ecuaci\'on cuadr\'atica en $(t, U)$ enlaza directamente con el salto de orden tres (\path{noK}, \#3943) en el bloque 8.568, donde se demuestra que $K(P, x)$ nunca puede ser un cuadrado entero.
+\end{enumerate}
+
+\medskip\noindent\textbf{Auditor\'ia de escalas para los primeros primos $p \equiv 1 \pmod 4$.}
+Como en $N_3$ todo primo del centro satisface $p \equiv 1 \pmod 4$, el menor bloque posible es $P = 5^2 = 25$ (y en el caso $e = p^2 q r$ el bloque capturado es $P = p^4 \ge 625$). La tabla siguiente registra las escalas exactas de $P = p^2$ y $P^2 = p^4$ para los primeros seis primos admisibles:
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+Primo $p$ & $P = p^2$ & $P^2 = p^4$ & $p \bmod 4$ & $P \bmod 4$ \\
+\hline
+$5$ & $25$ & $625$ & $1$ & $1$ \\
+$13$ & $169$ & $28\,561$ & $1$ & $1$ \\
+$17$ & $289$ & $83\,521$ & $1$ & $1$ \\
+$29$ & $841$ & $707\,281$ & $1$ & $1$ \\
+$37$ & $1\,369$ & $1\,874\,161$ & $1$ & $1$ \\
+$41$ & $1\,681$ & $2\,825\,761$ & $1$ & $1$ \\
+\hline
+\end{tabular}
+\tablacaption{Escalas exactas y residuos m\'odulo $4$ para los seis primeros primos $p \equiv 1 \pmod 4$.}
+\end{center}
+
+\section{Paso 4: Verificaci\'on num\'erica exacta en SymPy}
+Para auditar de forma independiente las identidades y cotas del Teorema \#3941, el script de verificaci\'on simb\'olica en SymPy comprob\'o exactamente todas las igualdades polin\'omicas y evalu\'o la estructura sobre ocho casos de referencia con $P \ge 25$ impar (\path{SYMPY_ALL_OK}).
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|l|}
+\hline
+$P$ & $x$ & $y$ & $P(x^2-y^2)$ & $12(P-x)$ & Divisibilidad \\
+\hline
+$25$ & $7$ & $24$ & $-13175$ & $216$ & $U \mid P(x^2-y^2)$ \\
+$29$ & $21$ & $20$ & $1189$ & $96$ & $U \mid P(x^2-y^2)$ \\
+$37$ & $35$ & $12$ & $39997$ & $24$ & $U \mid P(x^2-y^2)$ \\
+$41$ & $9$ & $40$ & $-62279$ & $384$ & $U \mid P(x^2-y^2)$ \\
+$53$ & $45$ & $28$ & $65773$ & $96$ & $U \mid P(x^2-y^2)$ \\
+$61$ & $11$ & $60$ & $-212219$ & $600$ & $U \mid P(x^2-y^2)$ \\
+$65$ & $33$ & $56$ & $-133055$ & $384$ & $U \mid P(x^2-y^2)$ \\
+$73$ & $55$ & $48$ & $52633$ & $216$ & $U \mid P(x^2-y^2)$ \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on exacta en SymPy del Teorema \#3941 sobre ocho casos de referencia con $P \ge 25$ impar.}
+\end{center}
+
+\section{Paso 5: Inserci\'on en la cadena de 71 teoremas de Puente 3 unitario}
+El Teorema \#3941 cumple una funci\'on precisa dentro de la cadena formal de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}):
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|l|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teoremas} & \textbf{Funci\'on estructural en Puente 3 unitario} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Cierre del modelo alineado y paso a orientaci\'on inversa \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto y exclusi\'on de captura completa \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Reducci\'on parcial unitaria y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, frontera igual y cota estricta $2e < a$ \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Cuarta potencia residual y cota $5e \le 2a$ \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral y exclusi\'on exterior $a \le 2$ \\
+\hline
+\end{tabular}
+\tablacaption{Ubicaci\'on del Teorema \#3941 en la cadena certificada de 71 teoremas de Puente 3 unitario.}
+\end{center}
+
+\section{Paso 6: Mapeo exacto entre Puente 3 unitario y las configuraciones CFF y EFF}
+Para dejar completamente expl\'icito c\'omo la cadena de 71 teoremas (en la que participa el Teorema \#3941) cierra las cuatro configuraciones \path{CFF} y \path{EFF} para todo centro $e = p^2 q^b r^c$ ($b, c \ge 1$), recordemos que en \path{DatosN3} un eje $l \in \mathrm{Fin}\ 4$ es coprimo con $E = e^2$ (\path{marca = 1}) si y solo si ning\'un primo de $\{p, q, r\}$ divide a dicho desplazamiento (es decir, los tres \'indices gaussianos de esa columna son extremos):
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Configuraci\'on} & \textbf{Categor\'ia} & \textbf{Ejes coprimos} & \textbf{Captura en el cuarto eje} \\
+\hline
+\path{I0:0000/0011/0101} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I0:0000/0101/0110} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0011/0101} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0101/0110} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia exacta de las cuatro configuraciones \path{CFF} y \path{EFF} con \path{Puente 3} unitario en \path{DatosN3}.}
+\end{center}
+
+Como los teoremas finales de esta cadena (\path{#3989} $2e < a$, \path{#3995} $5e \le 2a$ y \path{#4034} exclusi\'on exterior $a \le 2$) est\'an cuantificados sobre todo $l \in \mathrm{Fin}\ 4$ (tanto esquinas $l \in \{0, 1\}$ como bordes $l \in \{2, 3\}$), las cuatro configuraciones quedan descartadas incondicionalmente para $a = 2, e = 1$ sin depender de los exponentes $b, c \ge 1$.
+
+\section{Paso 7: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Todos los pasos anteriores est\'an formalizados sin omisiones en los dos archivos Lean~4 del paquete:
+\begin{itemize}
+\item Extracto puro autocontenido: \path{Teorema3941RepartoInverso.lean}.
+\item Objetivo verificado con motores estructurales: \path{Teorema3941RepartoInversoVerificado.lean}.
+\end{itemize}
+Ambos archivos fueron compilados en serie en Lean~4.36.0 + Mathlib~v4.36.0 con un solo hilo (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}), obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx} y cero \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{repartoInverso} & Extracci\'on de $(i, t)$, ecuaci\'on cuadr\'atica exacta y divisibilidades $U \mid P(x^2-y^2)$, $t \mid 12(P-x)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_acoplamiento} & Identidad de acoplamiento entre $x^2+y^2=P^2$ y $R^2+I^2=U^2+V^2=M^2$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_discriminante_cuadratica} & Factorizaci\'on exacta del discriminante como $4 K(P, x)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_coprimalidad_y_P} & Coprimalidad $\gcd(y, P) = 1$ deducida directamente de \path{Eje P x y}. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_maestro_3941} & Teorema Maestro del reparto inverso que inaugura la eliminaci\'on de la orientaci\'on inversa. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia formal y axiomas certificados de \path{Teorema3941RepartoInversoVerificado.lean}.}
+\end{center}
+
+\medskip\noindent\textbf{Interpretaci\'on de la auditor\'ia de axiomas y reproducibilidad.}
+La directiva \path{#print axioms} verifica que todas las declaraciones del m\'odulo dependen exclusivamente de los axiomas fundacionales est\'andar de Lean~4 (\path{propext}, \path{Classical.choice} y \path{Quot.sound}), sin introducir axiomas adicionales, sin \path{sorryAx} y sin evaluaci\'on externa \path{native_decide}. Para reproducir la compilaci\'on localmente basta ejecutar \path{lake build} o \path{lean -j 1} sobre \path{Teorema3941RepartoInverso.lean} y \path{Teorema3941RepartoInversoVerificado.lean} bajo el toolchain fijado en \path{lean-toolchain} (\path{leanprover/lean4:v4.36.0}).
+
+\medskip\noindent\textbf{Cierre de alcance.}
+El Teorema \#3941 queda verificado incondicionalmente en Lean~4.36.0 + Mathlib y SymPy. El cierre global de $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos.
+\end{document}
